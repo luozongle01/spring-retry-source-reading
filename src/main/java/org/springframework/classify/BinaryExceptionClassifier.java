@@ -34,6 +34,11 @@ import java.util.Map;
 @SuppressWarnings("serial")
 public class BinaryExceptionClassifier extends SubclassClassifier<Throwable, Boolean> {
 
+	/**
+	 * 是否要沿着异常cause 异常链递归检查
+	 * 因为可能很多异常都被包了一层，例如  new RuntimeException(new IOException("network error"));
+	 * 此时例如如果只允许IOException，但是不沿着异常链递归检查，是没法重试的，因为看起来这是一个RuntimeException，不知道这是一个IOException
+	 */
 	private boolean traverseCauses;
 
 	public static BinaryExceptionClassifierBuilder builder() {

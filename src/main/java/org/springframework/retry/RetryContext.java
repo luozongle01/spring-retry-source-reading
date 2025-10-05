@@ -21,7 +21,10 @@ import org.springframework.lang.Nullable;
 
 /**
  * Low-level access to ongoing retry operation. Normally not needed by clients, but can be
- * used to alter the course of the retry, e.g. force an early termination.
+ * used to alter the course of the retry, e.g. force an early termination.<br>
+ * 低级访问正在进行的重试操作。通常不需要客户端，但可以用来改变重试的过程，例如迫使提前终止。
+ * <br>
+ * RetryContext是一次重试操作的上下文对象，保存了重试过程中的所有上下文信息
  *
  * @author Dave Syer
  * @author Emanuele Ivaldi
@@ -91,7 +94,9 @@ public interface RetryContext extends AttributeAccessor {
 
 	/**
 	 * Counts the number of retry attempts. Before the first attempt this counter is zero,
-	 * and before the first and subsequent attempts it should increment accordingly.
+	 * and before the first and subsequent attempts it should increment accordingly.<br>
+	 * 计算重试尝试的数量。在第一次尝试之前，此计数器为零，在第一次和随后的尝试之前，它应该相应地增加。
+	 *
 	 * @return the number of retries.
 	 */
 	int getRetryCount();

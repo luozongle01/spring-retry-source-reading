@@ -410,6 +410,8 @@ public class RetryTemplate implements RetryOperations {
 				}
 			}
 
+			// 执行到这里说明重试也失败了
+
 			if (state == null && this.logger.isDebugEnabled()) {
 				this.logger.debug("Retry failed last attempt: count=" + context.getRetryCount() + labelMessage);
 			}

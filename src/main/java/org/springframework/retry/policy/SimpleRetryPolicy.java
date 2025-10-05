@@ -65,13 +65,21 @@ public class SimpleRetryPolicy implements RetryPolicy {
 
 	/**
 	 * The default limit to the number of attempts for a new policy.
+	 * 默认最大的尝试重试次数
 	 */
 	public final static int DEFAULT_MAX_ATTEMPTS = 3;
 
+	/**
+	 * 最大尝试重试次数
+	 * 比如如果是3，那就代表着第一次正常执行1次  加重试2次，一共可以执行3次
+	 */
 	private int maxAttempts;
 
 	private Supplier<Integer> maxAttemptsSupplier;
 
+	/**
+	 * 异常类型分类器，用来存储判断可以重试哪些异常的
+	 */
 	private BinaryExceptionClassifier retryableClassifier;
 
 	private BinaryExceptionClassifier recoverableClassifier = new BinaryExceptionClassifier(Collections.emptyMap(),
@@ -193,6 +201,7 @@ public class SimpleRetryPolicy implements RetryPolicy {
 
 	/**
 	 * The maximum number of attempts before failure.
+	 * 获取最大尝试的次数
 	 * @return the maximum number of attempts
 	 */
 	@Override
@@ -205,6 +214,7 @@ public class SimpleRetryPolicy implements RetryPolicy {
 
 	/**
 	 * Test for retryable operation based on the status.
+	 * 根据状态判断是否可重试
 	 *
 	 * @see org.springframework.retry.RetryPolicy#canRetry(org.springframework.retry.RetryContext)
 	 * @return true if the last exception was retryable and the number of attempts so far
@@ -213,6 +223,8 @@ public class SimpleRetryPolicy implements RetryPolicy {
 	@Override
 	public boolean canRetry(RetryContext context) {
 		Throwable t = context.getLastThrowable();
+
+		// 如果异常类型是null或者异常的类型是可重试的，并且重试的次数小于最大可重试次数，那就返回true，标识这次还可以重试
 		boolean can = (t == null || retryForException(t)) && context.getRetryCount() < getMaxAttempts();
 		if (!can && t != null && !this.recoverableClassifier.classify(t)) {
 			context.setAttribute(RetryContext.NO_RECOVERY, true);

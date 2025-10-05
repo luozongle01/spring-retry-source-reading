@@ -38,6 +38,8 @@ public interface RetryPolicy extends Serializable {
 	int NO_MAXIMUM_ATTEMPTS_SET = -1;
 
 	/**
+	 * 当前是否可以重试
+	 *
 	 * @param context the current retry status
 	 * @return true if the operation can proceed
 	 */
@@ -47,6 +49,8 @@ public interface RetryPolicy extends Serializable {
 	 * Acquire resources needed for the retry operation. The callback is passed in so that
 	 * marker interfaces can be used and a manager can collaborate with the callback to
 	 * set up some state in the status token.
+	 * 创建重试上下文
+	 *
 	 * @param parent the parent context if we are in a nested retry.
 	 * @return a {@link RetryContext} object specific to this policy.
 	 *
@@ -54,6 +58,7 @@ public interface RetryPolicy extends Serializable {
 	RetryContext open(RetryContext parent);
 
 	/**
+	 * 关闭重试上下文
 	 * @param context a retry status created by the {@link #open(RetryContext)} method of
 	 * this policy.
 	 */

@@ -38,6 +38,9 @@ public class SubclassClassifier<T, C> implements Classifier<T, C> {
 
 	private ConcurrentMap<Class<? extends T>, C> classified;
 
+	/**
+	 * 默认值
+	 */
 	private C defaultValue;
 
 	/**

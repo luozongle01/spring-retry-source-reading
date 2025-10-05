@@ -128,6 +128,7 @@ public @interface Retryable {
 	boolean stateful() default false;
 
 	/**
+	 * 最大的可重试次数，默认3次(包含第一次故障)
 	 * @return the maximum number of attempts (including the first failure), defaults to 3
 	 */
 	int maxAttempts() default 3;

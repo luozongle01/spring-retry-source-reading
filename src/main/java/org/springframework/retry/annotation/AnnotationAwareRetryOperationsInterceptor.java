@@ -314,8 +314,13 @@ public class AnnotationAwareRetryOperationsInterceptor implements IntroductionIn
 		breaker.setResetTimeout(circuit.resetTimeout());
 	}
 
+	/**
+	 * 创建一个RetryTemplate
+	 */
 	private RetryTemplate createTemplate(String[] listenersBeanNames) {
 		RetryTemplate template = new RetryTemplate();
+		// 这里如果指定了listeners那就用指定的，如果没有指定listeners，那就用公用的listeners
+		// 如果这里不想用listeners，那就可以指定一个空的listeners listeners = {""}
 		if (listenersBeanNames.length > 0) {
 			template.setListeners(getListenersBeans(listenersBeanNames));
 		}
@@ -389,6 +394,7 @@ public class AnnotationAwareRetryOperationsInterceptor implements IntroductionIn
 				simple.setMaxAttempts(maxAttempts);
 			}
 		}
+		// 这个map里放了是否要重试的异常类，true表示要重试，false表示不要重试
 		Map<Class<? extends Throwable>, Boolean> policyMap = new HashMap<>();
 		for (Class<? extends Throwable> type : includes) {
 			policyMap.put(type, true);
@@ -396,6 +402,7 @@ public class AnnotationAwareRetryOperationsInterceptor implements IntroductionIn
 		for (Class<? extends Throwable> type : excludes) {
 			policyMap.put(type, false);
 		}
+		// 如果includes的长度是0，那默认是true，就是不包含在policyMap中的所有异常默认都会重试
 		boolean retryNotExcluded = includes.length == 0;
 		if (simple == null) {
 			if (hasExceptionExpression) {
@@ -404,6 +411,7 @@ public class AnnotationAwareRetryOperationsInterceptor implements IntroductionIn
 					.withBeanFactory(this.beanFactory);
 			}
 			else {
+				// 创建一个simpleRetryPolicy
 				simple = new SimpleRetryPolicy(maxAttempts, policyMap, true, retryNotExcluded);
 			}
 			if (maxAttExpression != null) {
